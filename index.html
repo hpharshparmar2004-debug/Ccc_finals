@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NIELIT CCC CBT (100 Tough MCQs • Rev 4)</title>
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at top left, #162b52 0%, #0b1528 48%, #060b14 100%);
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(56, 189, 248, 0.24);
+            --accent: #38bdf8;
+            --accent-strong: #0284c7;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --slate: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
+        }
+
+        /* Login */
+        #login-view {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+            padding: 36px 28px;
+            text-align: center;
+        }
+
+        .badge-pill {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--accent);
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            margin-bottom: 14px;
+        }
+
+        .login-card h1 { font-size: 25px; margin-bottom: 8px; }
+        .login-card p { color: var(--muted); font-size: 14px; margin-bottom: 24px; line-height: 1.45; }
+
+        .field { text-align: left; margin-bottom: 16px; }
+        .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+        .field input {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(2, 6, 23, 0.55);
+            color: var(--text);
+            font-size: 15px;
+            outline: none;
+        }
+        .field input:focus { border-color: var(--accent); }
+
+        .btn-primary {
+            width: 100%;
+            padding: 13px 18px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            color: #04101d;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .login-error { color: #fca5a5; font-size: 13px; margin-top: 10px; display: none; }
+        .login-hint { margin-top: 16px; font-size: 12px; color: var(--muted); }
+
+        /* Exam */
+        #exam-view {
+            display: none;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 18px;
+            background: rgba(6, 11, 20, 0.92);
+            border-bottom: 1px solid var(--glass-border);
+            flex-shrink: 0;
+        }
+
+        .brand h2 { font-size: 16px; line-height: 1.2; }
+        .brand span { font-size: 12px; color: var(--muted); }
+
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+
+        .timer {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            padding: 6px 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-submit-top {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 3px 12px rgba(16, 185, 129, 0.35);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-palette-mobile { display: none; }
+
+        .progress-track { height: 4px; background: rgba(255, 255, 255, 0.08); flex-shrink: 0; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--success)); transition: width 0.25s ease; }
+
+        .workspace { display: flex; flex: 1; overflow: hidden; position: relative; }
+
+        .question-column { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+        .question-scroll { flex: 1; overflow-y: auto; padding: 18px; }
+
+        .q-card { padding: 24px; max-width: 940px; margin: 0 auto; width: 100%; }
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+        .q-num { color: var(--accent); font-weight: 800; }
+        .q-unit { color: var(--muted); font-weight: 600; }
+
+        .q-text { font-size: 18px; font-weight: 650; line-height: 1.5; margin-bottom: 20px; }
+
+        .options { display: flex; flex-direction: column; gap: 11px; }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .option:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.1); }
+        .option.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.18); }
+        .option input { accent-color: var(--accent); transform: scale(1.2); flex-shrink: 0; }
+        .option span { font-size: 15px; line-height: 1.4; }
+
+        .bottom-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            background: rgba(6, 11, 20, 0.94);
+            border-top: 1px solid var(--glass-border);
+            flex-shrink: 0;
+        }
+        .bar-group { display: flex; gap: 8px; align-items: center; }
+
+        .nav-btn {
+            padding: 11px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .nav-btn.save { background: linear-gradient(135deg, var(--accent), var(--accent-strong)); color: #04101d; border: none; }
+        .nav-btn.clear { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
+
+        /* Palette */
+        .palette {
+            width: 310px;
+            background: rgba(6, 11, 20, 0.9);
+            border-left: 1px solid var(--glass-border);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+        .palette-head { display: none; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .stat { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 8px 10px; }
+        .stat small { color: var(--muted); font-size: 11px; display: block; }
+        .stat strong { font-size: 16px; }
+
+        .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+        .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+        .grid-wrap { flex: 1; overflow-y: auto; padding: 10px; border-radius: 12px; background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 12px; }
+        .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+        .p-btn {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: var(--slate);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .p-btn.visited { background: var(--danger); }
+        .p-btn.attempted { background: var(--success); }
+        .p-btn.current { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
+
+        .btn-submit-drawer {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 30; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+        .modal-card { width: 100%; max-width: 390px; padding: 24px; text-align: center; background: #0d1a30; border: 1px solid var(--glass-border); border-radius: 16px; }
+        .modal-card p { color: var(--muted); font-size: 14px; margin: 10px 0 20px; }
+        .modal-btns { display: flex; gap: 10px; }
+        .modal-btns button { flex: 1; padding: 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; color: #fff; }
+        .modal-cancel { background: #475569; }
+        .modal-ok { background: #10b981; }
+
+        /* Result */
+        #result-view { display: none; flex-direction: column; max-width: 1000px; width: 100%; margin: 0 auto; padding: 28px 18px 56px; }
+        .result-top { text-align: center; margin-bottom: 24px; }
+        .grade-tag { display: inline-block; margin-top: 10px; padding: 6px 16px; border-radius: 999px; font-weight: 800; font-size: 13px; background: rgba(56, 189, 248, 0.16); border: 1px solid var(--accent); color: var(--accent); }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-bottom: 24px; }
+        .kpi { padding: 16px; text-align: center; }
+        .kpi small { color: var(--muted); font-size: 12px; }
+        .kpi strong { display: block; font-size: 24px; margin-top: 6px; }
+
+        .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .filter-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .filter-btn.active { background: var(--accent); color: #04101d; border-color: var(--accent); }
+
+        .review-item { padding: 15px 18px; margin-bottom: 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-left: 4px solid var(--slate); }
+        .review-item.ok { border-left-color: var(--success); }
+        .review-item.bad { border-left-color: var(--danger); }
+        .review-q { font-weight: 650; font-size: 14px; margin-bottom: 6px; }
+        .review-ans { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+        .review-exp { font-size: 12px; color: #bae6fd; }
+
+        @media (max-width: 900px) {
+            .btn-fullscreen, .brand span { display: none; }
+            .btn-palette-mobile { display: inline-flex; }
+            .q-card { padding: 16px; }
+            .q-text { font-size: 16px; }
+            .hide-sm { display: none; }
+            .bottom-bar { padding: 10px 12px; }
+            .nav-btn { padding: 10px 12px; }
+
+            .palette {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100%;
+                height: 76dvh;
+                border-left: none;
+                border-top: 2px solid var(--accent);
+                border-radius: 18px 18px 0 0;
+                z-index: 40;
+                transform: translateY(105%);
+                transition: transform 0.24s ease;
+            }
+            .palette.open { transform: translateY(0); }
+            .palette-head { display: flex; }
+            .backdrop.open { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="login-view">
+        <div class="login-card glass">
+            <div class="badge-pill">NIELIT CCC • REV 4 • HARD CBT</div>
+            <h1>CCC Master CBT Portal</h1>
+            <p>100 Tough & Unique MCQs across all 10 chapters (LibreOffice, Ubuntu/Linux, Networks, e-Gov, FinTech, Cyber & AI) • 90 Min • No Negative Marking</p>
+            <form onsubmit="handleLogin(event)">
+                <div class="field">
+                    <label for="user">Candidate ID</label>
+                    <input id="user" type="text" placeholder="Enter candidate ID" required autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="pass">Access Code</label>
+                    <input id="pass" type="password" placeholder="Enter access code" required>
+                </div>
+                <button class="btn-primary" type="submit">Start Hard CBT Exam</button>
+                <div class="login-error" id="login-error">Invalid candidate ID or access code.</div>
+            </form>
+            <div class="login-hint">Demo login: <strong>nielit</strong> / <strong>ccc2026</strong> or <strong>admin</strong> / <strong>100</strong></div>
+        </div>
+    </section>
+
+    <section id="exam-view">
+        <header>
+            <div class="brand">
+                <h2 id="candidate-name">NIELIT CCC</h2>
+                <span>Rev 4 • 100 MCQs • 90m</span>
+            </div>
+            <div class="header-actions">
+                <button type="button" class="btn-ghost btn-fullscreen" onclick="toggleFullscreen()">Fullscreen</button>
+                <div class="timer" id="timer">90:00</div>
+                <button type="button" class="btn-ghost btn-palette-mobile" id="mobile-q-btn" onclick="togglePalette()">Qs (0/100)</button>
+                <button type="button" class="btn-submit-top" onclick="openSubmitModal()">Submit</button>
+            </div>
+        </header>
+        <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+
+        <div class="workspace">
+            <div class="question-column">
+                <div class="question-scroll">
+                    <div class="q-card glass">
+                        <div class="q-meta">
+                            <span class="q-num" id="q-num">Question 1 of 100</span>
+                            <span class="q-unit" id="q-unit">Ch 1</span>
+                        </div>
+                        <div class="q-text" id="q-text"></div>
+                        <div class="options" id="options"></div>
+                    </div>
+                </div>
+                <div class="bottom-bar">
+                    <div class="bar-group">
+                        <button type="button" class="nav-btn" onclick="prevQ()">Prev</button>
+                        <button type="button" class="nav-btn clear" onclick="clearAns()">Clear</button>
+                    </div>
+                    <div class="bar-group">
+                        <button type="button" class="nav-btn save" onclick="saveAndNext()">Save & Next</button>
+                        <button type="button" class="nav-btn hide-sm" onclick="nextQ()">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="backdrop" id="backdrop" onclick="togglePalette(false)"></div>
+            <aside class="palette" id="palette">
+                <div class="palette-head">
+                    <strong style="color: var(--accent);">Question Palette</strong>
+                    <button type="button" class="btn-ghost" onclick="togglePalette(false)">Close</button>
+                </div>
+                <div class="stats">
+                    <div class="stat"><small>Attempted</small><strong id="s-att" style="color: var(--success);">0</strong></div>
+                    <div class="stat"><small>Remaining</small><strong id="s-rem" style="color: #fca5a5;">100</strong></div>
+                    <div class="stat"><small>Visited</small><strong id="s-vis" style="color: var(--warning);">0</strong></div>
+                    <div class="stat"><small>Total</small><strong>100</strong></div>
+                </div>
+                <div class="legend">
+                    <div><i style="background: var(--slate);"></i>Unvisited</div>
+                    <div><i style="background: var(--danger);"></i>Visited</div>
+                    <div><i style="background: var(--success);"></i>Attempted</div>
+                    <div><i style="background: var(--accent); border: 1px solid #fff;"></i>Current</div>
+                </div>
+                <div class="grid-wrap"><div class="grid" id="grid"></div></div>
+                <button type="button" class="btn-submit-drawer" onclick="openSubmitModal()">Submit CBT</button>
+            </aside>
+        </div>
+    </section>
+
+    <div class="modal" id="modal">
+        <div class="modal-card">
+            <h3>Submit CCC CBT?</h3>
+            <p id="modal-msg">Are you ready to submit your test?</p>
+            <div class="modal-btns">
+                <button type="button" class="modal-cancel" onclick="closeSubmitModal()">Cancel</button>
+                <button type="button" class="modal-ok" onclick="submitExam()">Confirm Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="result-view">
+        <div class="result-top">
+            <h1>NIELIT CCC CBT Result</h1>
+            <p style="color: var(--muted);">Hard Curriculum Assessment • 100 Marks • No Negative Marking</p>
+            <div class="grade-tag" id="grade-tag">Grade</div>
+        </div>
+        <div class="kpi-grid">
+            <div class="kpi glass"><small>Attempted</small><strong id="r-att">0</strong></div>
+            <div class="kpi glass"><small>Correct</small><strong id="r-cor" style="color: var(--success);">0</strong></div>
+            <div class="kpi glass"><small>Wrong</small><strong id="r-wrn" style="color: var(--danger);">0</strong></div>
+            <div class="kpi glass"><small>Score</small><strong id="r-scr" style="color: var(--accent);">0/100</strong></div>
+            <div class="kpi glass"><small>Percentage</small><strong id="r-pct">0%</strong></div>
+        </div>
+        <div class="filter-row">
+            <button type="button" class="filter-btn active" onclick="filterReview('all', this)">All (100)</button>
+            <button type="button" class="filter-btn" onclick="filterReview('bad', this)">Wrong</button>
+            <button type="button" class="filter-btn" onclick="filterReview('skip', this)">Unattempted</button>
+            <button type="button" class="filter-btn" onclick="filterReview('ok', this)">Correct</button>
+        </div>
+        <div id="review-list"></div>
+    </section>
+
+    <script>
+        const USERS = { nielit: "ccc2026", admin: "100" };
+
+        // 100 Tough, Curriculum-Aligned NIELIT CCC (Rev 4) MCQs (10 per chapter)
+        const QUESTIONS = [
+            // Ch 1: Introduction to Computer (10)
+            ["Ch 1 • Intro to Computer", "In Harvard vs. von Neumann architecture, which characteristic most directly explains why stored-program CCC desktops are vulnerable to code-injection malware?", ["Shared memory bus for instructions and data", "Dedicated ROM-only instruction registers", "Hardware-enforced I/O isolation", "Absence of an ALU control path"], "Shared memory bus for instructions and data", "Von Neumann systems store both instructions and data in common memory, enabling executable injection if unvalidated."],
+            ["Ch 1 • Intro to Computer", "Which storage tier sits closest to CPU execution pipelines and is typically split into instruction (I-cache) and data (D-cache) banks?", ["L1 Cache", "NVMe SSD", "DDR5 DIMM", "Northbridge DMA"], "L1 Cache", "L1 cache is the smallest, fastest on-die memory closest to CPU cores."],
+            ["Ch 1 • Intro to Computer", "A 128-bit bus transfers 16 bytes per clock cycle. At 2.5 GHz sustained throughput (ignoring overhead), what is the theoretical peak bandwidth?", ["40 GB/s", "20 GB/s", "12.8 GB/s", "6.4 GB/s"], "40 GB/s", "16 bytes × 2.5 × 10^9 cycles/sec = 40 × 10^9 bytes/sec = 40 GB/s."],
+            ["Ch 1 • Intro to Computer", "Which firmware interface replaced legacy 16-bit BIOS to support GPT partitioning (>2 TB drives) and Secure Boot?", ["UEFI", "POST", "CMOS", "ACPI"], "UEFI", "UEFI enables GPT disks, pre-OS drivers, and cryptographic Secure Boot."],
+            ["Ch 1 • Intro to Computer", "Which FOSS license permits commercial redistribution and modification provided derivative works also release source code under the same license?", ["GPL", "MIT", "BSD-3", "Apache 2.0"], "GPL", "Copyleft licenses like GNU GPL require derivative works to stay open under GPL."],
+            ["Ch 1 • Intro to Computer", "Why does a wear-leveling controller exist inside SSDs rather than HDDs?", ["Flash cells degrade after finite P/E cycles", "Magnetic platters warp under rotation", "Optical lasers lose focal alignment", "DRAM requires refresh bursts"], "Flash cells degrade after finite P/E cycles", "NAND flash has limited program/erase endurance; wear leveling distributes writes evenly."],
+            ["Ch 1 • Intro to Computer", "Which bus standard primarily connects high-bandwidth GPUs and NVMe drives directly to CPU lanes?", ["PCIe", "RS-232", "PS/2", "Centronics"], "PCIe", "PCI Express provides point-to-point serial lanes for GPUs and NVMe storage."],
+            ["Ch 1 • Intro to Computer", "In IEEE/IEC binary prefixes, 1 Kibibyte (KiB) equals:", ["1,024 bytes", "1,000 bytes", "8,192 bits", "1,000,000 bytes"], "1,024 bytes", "IEC binary prefixes use base 1024 (1 KiB = 1024 B), whereas SI kB uses 1000 B."],
+            ["Ch 1 • Intro to Computer", "Which printer mechanism fuses toner onto paper using electrostatic charges and heat?", ["Laser printer", "Daisy-wheel printer", "Dot-matrix printer", "Thermal receipt printer"], "Laser printer", "Laser printers use a photoconductive drum, toner, and fuser heat."],
+            ["Ch 1 • Intro to Computer", "Which condition best distinguishes ECC RAM from non-ECC SDRAM?", ["Hardware SECDED parity bits", "Non-volatile charge retention", "Higher CAS latency by default", "Elimination of memory controllers"], "Hardware SECDED parity bits", "ECC memory uses Single Error Correction, Double Error Detection parity bits."],
+
+            // Ch 2: Operating Systems (10)
+            ["Ch 2 • Operating System", "In Ubuntu Linux, which command displays free/used RAM and swap in human-readable units?", ["free -h", "lsblk -f", "du -sh /", "chmod 755"], "free -h", "free -h reports physical memory and swap usage in GiB/MiB."],
+            ["Ch 2 • Operating System", "Which Linux permission mode sets rwxr-x--- (owner full, group read/execute, others none)?", ["750", "644", "777", "475"], "750", "r=4, w=2, x=1 → owner 7, group 5, others 0 = 750."],
+            ["Ch 2 • Operating System", "What does the Linux command 'rm -rf /tmp/cache' risk if a typo inserts a space before '*'?", ["Recursive deletion of unintended paths", "Kernel panic without disk changes", "Read-only remount of /boot", "Automatic inode defragmentation"], "Recursive deletion of unintended paths", "Forced recursive removal without prompts magnifies path typos into data loss."],
+            ["Ch 2 • Operating System", "Which Windows utility repairs corrupted system image files backing SFC scans?", ["DISM /Online /Cleanup-Image /RestoreHealth", "chkdsk /f /r", "msconfig /safeboot", "netstat -ano"], "DISM /Online /Cleanup-Image /RestoreHealth", "DISM repairs the component store that SFC uses to restore system binaries."],
+            ["Ch 2 • Operating System", "Which file system feature natively supports Copy-on-Write snapshots and checksummed self-healing in modern Linux?", ["Btrfs / ZFS", "FAT16", "exFAT", "ISO-9660"], "Btrfs / ZFS", "Copy-on-Write filesystems like Btrfs and ZFS support snapshots and data checksums."],
+            ["Ch 2 • Operating System", "In OS scheduling, what is 'thrashing'?", ["Excessive paging/swapping spending more time faulting than executing", "CPU clock throttling above TDP", "Interrupt storm from USB hubs", "Fragmentation of MBR sectors"], "Excessive paging/swapping spending more time faulting than executing", "Thrashing occurs when working sets exceed RAM, causing constant page faults."],
+            ["Ch 2 • Operating System", "Which Linux directory houses host-specific system configuration files?", ["/etc", "/var", "/opt", "/srv"], "/etc", "/etc holds static configuration files for the OS and daemons."],
+            ["Ch 2 • Operating System", "Which Windows shortcut opens Quick Link (power user) menu for Device Manager, Terminal, and Disk Management?", ["Win + X", "Win + R", "Win + L", "Win + Tab"], "Win + X", "Win + X opens the Quick Link administrative menu."],
+            ["Ch 2 • Operating System", "A process stuck in 'zombie' state in Linux indicates:", ["Completed execution awaiting parent wait() to reap exit status", "Active I/O wait on an unmounted NFS share", "Swapped out to encrypted zram", "Running with real-time priority 99"], "Completed execution awaiting parent wait() to reap exit status", "Zombie processes have exited but still have a process table entry until reaped."],
+            ["Ch 2 • Operating System", "Which symbolic link type breaks if the target file is moved or deleted?", ["Soft (symbolic) link", "Hard link", "Bind mount", "Loopback device"], "Soft (symbolic) link", "Symlinks store a path string and dangle if the target disappears."],
+
+            // Ch 3: LibreOffice Writer (10)
+            ["Ch 3 • LibreOffice Writer", "In LibreOffice Writer, what is the default shortcut to insert a manual page break?", ["Ctrl + Enter", "Shift + Enter", "Alt + Enter", "Ctrl + Shift + P"], "Ctrl + Enter", "Ctrl + Enter inserts a page break; Shift + Enter inserts a line break."],
+            ["Ch 3 • LibreOffice Writer", "Which feature in Writer lets you apply formatting from one selection across multiple non-contiguous ranges?", ["Clone Formatting (double-click)", "AutoCorrect Options", "Navigator Dock", "Track Changes"], "Clone Formatting (double-click)", "Double-clicking Clone Formatting keeps the brush active across multiple targets."],
+            ["Ch 3 • LibreOffice Writer", "Which Writer shortcut opens the Styles sidebar deck?", ["F11", "F7", "F5", "F12"], "F11", "F11 toggles Styles; F7 runs Spellcheck; F5 toggles Navigator."],
+            ["Ch 3 • LibreOffice Writer", "During Mail Merge in Writer, what distinguishes a 'data source' from a 'document template'?", ["Recipient records vs. layout with field placeholders", "PDF export settings vs. page margins", "Font embedding vs. hyphenation rules", "Macros vs. footnotes"], "Recipient records vs. layout with field placeholders", "Mail merge combines a recipient table/Calc/CSV source with a merge document."],
+            ["Ch 3 • LibreOffice Writer", "Which Writer feature prevents a heading from sitting alone at the bottom of a page without its first paragraph?", ["Keep with next paragraph", "Protect contents", "Register-true", "Wrap through"], "Keep with next paragraph", "Keep with next paragraph prevents orphan headings at page bottoms."],
+            ["Ch 3 • LibreOffice Writer", "What is the primary advantage of saving a Writer document as Hybrid PDF (with ODF embedded)?", ["Editable again in LibreOffice Draw/Writer", "Zero file-size increase over plain PDF", "Automatic DRM revocation", "Disables font subsetting"], "Editable again in LibreOffice Draw/Writer", "Hybrid PDF embeds the source ODF archive inside the PDF container."],
+            ["Ch 3 • LibreOffice Writer", "In Writer, which shortcut clears direct character formatting on selected text?", ["Ctrl + M", "Ctrl + K", "Ctrl + Shift + V", "Ctrl + Alt + C"], "Ctrl + M", "Ctrl + M clears direct formatting back to the underlying style."],
+            ["Ch 3 • LibreOffice Writer", "Which cross-reference field updates automatically when sections are reordered?", ["Heading/Numbered reference field", "Static manual footnote", "Hard-coded page string", "Plain tab stop"], "Heading/Numbered reference field", "Dynamic cross-reference fields recalculate during field updates."],
+            ["Ch 3 • LibreOffice Writer", "Which Writer view best reveals hidden paragraph breaks, non-breaking spaces, and tab markers?", ["Formatting Marks (Ctrl + F10)", "Web Layout", "Print Preview", "Full Screen"], "Formatting Marks (Ctrl + F10)", "Formatting Marks exposes whitespace, pilcrows, tabs, and breaks."],
+            ["Ch 3 • LibreOffice Writer", "To prevent a table row from splitting awkwardly across two pages in Writer, which setting applies?", ["Disable 'Allow row to split across pages and columns'", "Enable 'Repeat heading' only", "Set table width to Relative", "Convert table to text"], "Disable 'Allow row to split across pages and columns'", "Disabling row splitting keeps individual rows intact on one page."],
+
+            // Ch 4: LibreOffice Calc (10)
+            ["Ch 4 • LibreOffice Calc", "If A1=10, A2=20, A3=30, what does =AVERAGE(A1:A3; 60) evaluate to in Calc?", ["30", "40", "22.5", "Err:509"], "30", "(10 + 20 + 30 + 60) / 4 = 120 / 4 = 30. Calc uses semicolons as argument separators."],
+            ["Ch 4 • LibreOffice Calc", "Which Calc reference stays locked on column B while allowing row numbers to shift when dragged down?", ["$B1", "B$1", "$B$1", "B1"], "$B1", "$ before B locks the column; no $ before 1 lets the row increment."],
+            ["Ch 4 • LibreOffice Calc", "What does =COUNT(10; \"20\"; TRUE(); \"\") return in LibreOffice Calc?", ["1", "2", "3", "4"], "1", "COUNT counts numeric cells only (10); text strings and booleans are ignored by COUNT."],
+            ["Ch 4 • LibreOffice Calc", "In Calc, which error code typically indicates an unrecognized function name or invalid syntax?", ["Err:522 / #NAME?", "#DIV/0!", "#REF!", "###"], "Err:522 / #NAME?", "Invalid identifiers/names surface as #NAME? or Calc Err codes depending on context."],
+            ["Ch 4 • LibreOffice Calc", "What does =IF(AND(B1>=50; C1<>\"FAIL\"); \"PASS\"; \"RETEST\") do?", ["Checks both numeric threshold and non-FAIL status", "Passes if either condition is true", "Counts blank cells in B1:C1", "Rounds B1 to nearest 50"], "Checks both numeric threshold and non-FAIL status", "AND requires every condition to be TRUE; <> means not equal."],
+            ["Ch 4 • LibreOffice Calc", "Which Calc tool finds an input value required to reach a target formula output in another cell?", ["Goal Seek", "Validity", "Consolidate", "Subtotals"], "Goal Seek", "Goal Seek back-solves one variable to hit a desired formula result."],
+            ["Ch 4 • LibreOffice Calc", "What does =ROUND(2.345; 2) return in Calc?", ["2.35", "2.34", "2.3", "2"], "2.35", "Standard rounding to 2 decimal places rounds 2.345 up to 2.35."],
+            ["Ch 4 • LibreOffice Calc", "When copying a formula across sheets, what does $Sheet1.A1 represent?", ["Absolute sheet and cell reference", "Relative sheet, absolute cell", "Named range array", "External DDE link"], "Absolute sheet and cell reference", "Leading $ before Sheet1 locks the sheet reference during fill operations."],
+            ["Ch 4 • LibreOffice Calc", "Which Calc feature summarizes large tables dynamically by dragging fields to Row, Column, and Data areas?", ["Pivot Table", "Freeze Rows and Columns", "Print Ranges", "Text to Columns"], "Pivot Table", "Pivot Tables aggregate and cross-tabulate tabular data interactively."],
+            ["Ch 4 • LibreOffice Calc", "What does '###' displayed in a Calc cell strictly mean?", ["Column is too narrow for formatted output", "Division by zero error", "Circular reference loop", "Corrupted formula syntax"], "Column is too narrow for formatted output", "### is a display truncation indicator, not a formula calculation error."],
+
+            // Ch 5: LibreOffice Impress (10)
+            ["Ch 5 • LibreOffice Impress", "In LibreOffice Impress, editing a Slide Master primarily changes:", ["Inherited layout, logos, and footers across matching slides", "Only the current slide's speaker notes", "Exported PDF compression ratio", "Audio codec bitrate"], "Inherited layout, logos, and footers across matching slides", "Master slides define shared backgrounds, placeholders, and styling."],
+            ["Ch 5 • LibreOffice Impress", "What is the key difference between Slide Transition and Custom Animation in Impress?", ["Between-slide movement vs. in-slide object effects", "Handout layout vs. Master view", "PNG export vs. ODP save", "Font size vs. spellcheck"], "Between-slide movement vs. in-slide object effects", "Transitions govern slide changes; animations govern elements inside a slide."],
+            ["Ch 5 • LibreOffice Impress", "Which Impress shortcut starts the slide show from the current slide rather than slide 1?", ["Shift + F5", "F5", "Ctrl + S", "Alt + Enter"], "Shift + F5", "F5 starts from the beginning; Shift + F5 starts from the active slide."],
+            ["Ch 5 • LibreOffice Impress", "Which view lets you reorder multiple slides visually and inspect transitions at a glance?", ["Slide Sorter", "Notes View", "Outline View", "Master View"], "Slide Sorter", "Slide Sorter displays thumbnails for reordering, hiding, and grouping."],
+            ["Ch 5 • LibreOffice Impress", "Why should you embed fonts or convert critical text to curves before presenting on another PC?", ["Prevent glyph substitution and layout overflow", "Reduce ODP file size by 90%", "Enable live SQL queries", "Bypass projector resolution limits"], "Prevent glyph substitution and layout overflow", "Missing fonts cause fallback metrics that break slide alignment."],
+            ["Ch 5 • LibreOffice Impress", "In Impress, 'Rehearse Timings' is used to:", ["Record per-slide display durations for automated playback", "Compress embedded MP4 videos", "Lock slide editing with AES-256", "Generate automatic citations"], "Record per-slide display durations for automated playback", "Rehearse Timings captures slide advance intervals."],
+            ["Ch 5 • LibreOffice Impress", "Which action creates a reusable subset of slides inside one presentation for different audiences?", ["Custom Slide Show", "Duplicate Slide", "Master Elements", "Pack and Go"], "Custom Slide Show", "Custom Slide Shows define ordered subsets without duplicating slides."],
+            ["Ch 5 • LibreOffice Impress", "What does 'Interaction' (on click) allow an Impress shape to trigger?", ["Jump to slide, document, macro, or exit show", "Change CPU governor frequency", "Edit spreadsheet pivot cache", "Disable GPU compositing"], "Jump to slide, document, macro, or exit show", "Object interactions provide hyperlink and navigation actions."],
+            ["Ch 5 • LibreOffice Impress", "Which printing option fits multiple miniature slides on one sheet for audience distribution?", ["Handouts", "Notes", "Outline", "Draft"], "Handouts", "Handouts print 1 to 9 slides per page for reference."],
+            ["Ch 5 • LibreOffice Impress", "Which file format is the native open-standard presentation format of LibreOffice Impress?", [".odp", ".ppt", ".ppsx", ".svg"], ".odp", "OpenDocument Presentation (.odp) is Impress's native format."],
+
+            // Ch 6: Internet & WWW (10)
+            ["Ch 6 • Internet & WWW", "Which OSI/TCP-IP layer resolves human-readable domain names to IP addresses via UDP/TCP port 53?", ["Application layer (DNS)", "Physical layer (MAC)", "Data Link layer (ARP)", "Network layer (ICMP)"], "Application layer (DNS)", "DNS operates at the application layer, predominantly on port 53."],
+            ["Ch 6 • Internet & WWW", "Which IPv4 address block is reserved for private LANs (RFC 1918)?", ["192.168.0.0/16", "8.8.8.0/24", "127.0.0.0/8", "224.0.0.0/4"], "192.168.0.0/16", "10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16 are private IPv4 ranges."],
+            ["Ch 6 • Internet & WWW", "What does 127.0.0.1 (::1 in IPv6) represent?", ["Loopback address for the local host", "Default gateway router", "Broadcast subnet mask", "DHCP lease server"], "Loopback address for the local host", "Loopback traffic stays inside the local TCP/IP stack."],
+            ["Ch 6 • Internet & WWW", "How does TLS/HTTPS protect against on-path eavesdropping compared to plain HTTP?", ["Encrypts payload and authenticates server identity", "Compresses images into WebP automatically", "Replaces DNS with MAC broadcasting", "Eliminates TCP handshakes"], "Encrypts payload and authenticates server identity", "HTTPS layers TLS encryption and certificate verification over HTTP."],
+            ["Ch 6 • Internet & WWW", "Which protocol securely transfers files over SSH instead of cleartext credentials?", ["SFTP", "FTP", "TFTP", "Telnet"], "SFTP", "SFTP runs over an encrypted SSH channel; plain FTP sends credentials in cleartext."],
+            ["Ch 6 • Internet & WWW", "What is the primary distinction between a MAC address and an IP address?", ["Hardware interface ID vs. logical routable address", "Email routing ID vs. browser cookie", "DNS record vs. TLS cipher", "Port number vs. VLAN tag"], "Hardware interface ID vs. logical routable address", "MAC identifies the NIC on a link; IP routes packets across networks."],
+            ["Ch 6 • Internet & WWW", "Which browser mechanism restricts cross-origin scripts from reading sensitive responses by default?", ["Same-Origin Policy (SOP)", "Incognito DNS flush", "HTTP 301 redirect", "Favicon caching"], "Same-Origin Policy (SOP)", "SOP isolates origins (scheme + host + port) in browsers."],
+            ["Ch 6 • Internet & WWW", "In a URL 'https://portal.gov.in:8443/docs?id=9#top', what is '8443'?", ["Port number", "Subdomain", "Query string", "Fragment identifier"], "Port number", "8443 is the explicit TCP port; #top is the fragment."],
+            ["Ch 6 • Internet & WWW", "Which network topology has a single point of failure at the central hub/switch if unredundant?", ["Star", "Full Mesh", "Ring (dual-token)", "Wireless Ad-hoc"], "Star", "A central hub/switch failure disconnects all attached star nodes."],
+            ["Ch 6 • Internet & WWW", "Which HTTP status code indicates a resource was permanently moved to a new URI?", ["301", "401", "403", "503"], "301", "301 is Moved Permanently; 401 is Unauthorized; 403 is Forbidden."],
+
+            // Ch 7: Email, Social Networking & e-Governance (10)
+            ["Ch 7 • Email & e-Governance", "Which email protocol downloads messages from a server and typically deletes them by default (unless configured otherwise)?", ["POP3", "IMAP", "SMTP", "DKIM"], "POP3", "POP3 traditionally downloads mail locally; IMAP syncs folders on the server."],
+            ["Ch 7 • Email & e-Governance", "Which email authentication mechanisms help prevent sender spoofing and phishing?", ["SPF, DKIM, and DMARC", "FTP, SNMP, and RIP", "ARP, RARP, and NAT", "HTML, CSS, and DOM"], "SPF, DKIM, and DMARC", "SPF validates sending IPs, DKIM signs headers, and DMARC sets policy."],
+            ["Ch 7 • Email & e-Governance", "In email headers, what is the privacy risk of using 'CC' instead of 'BCC' for external recipients?", ["Exposes all recipients' email addresses to everyone", "Blocks attachments larger than 5 MB", "Forces plain-text downgrade", "Disables reply threads"], "Exposes all recipients' email addresses to everyone", "BCC hides recipient addresses from other recipients."],
+            ["Ch 7 • Email & e-Governance", "In India's e-Governance ecosystem, what is the core legal role of DigiLocker?", ["Digital wallet for issuing/verifying electronic documents", "Centralized UPI settlement switch", "Encrypted DNS resolver", "National RTI appeal tribunal"], "Digital wallet for issuing/verifying electronic documents", "DigiLocker enables paperless issuance and verification of official records."],
+            ["Ch 7 • Email & e-Governance", "Which Indian portal/app aggregates central and state citizen services under one interface?", ["UMANG", "SWIFT", "WHOIS", "TOR"], "UMANG", "UMANG provides unified mobile/web access to government services."],
+            ["Ch 7 • Email & e-Governance", "What does ORS (Online Registration System) / eHospital primarily support in Indian e-Governance?", ["Hospital appointments, lab reports, and health records", "Customs duty drawback filing", "Spectrum auction bidding", "Rail freight wagon tracking"], "Hospital appointments, lab reports, and health records", "eHospital / ORS streamlines public healthcare registration and services."],
+            ["Ch 7 • Email & e-Governance", "What is a 'business email compromise' (BEC) attack most likely to rely on?", ["Social engineering and lookalike domains rather than malware", "Zero-day kernel exploits only", "Physical SIM swapping", "DDoS SYN floods"], "Social engineering and lookalike domains rather than malware", "BEC frequently uses impersonation and spoofed reply chains."],
+            ["Ch 7 • Email & e-Governance", "Which format is safest for distributing finalized official notices where layout integrity matters?", ["PDF/A (archival PDF)", "Executable .exe wrapper", "Unencrypted .bat script", "Raw clipboard paste"], "PDF/A (archival PDF)", "PDF/A embeds fonts and metadata for long-term visual fidelity."],
+            ["Ch 7 • Email & e-Governance", "In Passport Seva / e-Governance portals, why is clearing stale cache/cookies sometimes required after portal updates?", ["Prevents conflicting session tokens or outdated UI bundles", "Increases ISP fiber bandwidth", "Bypasses CAPTCHA verification", "Converts IPv4 to IPv6"], "Prevents conflicting session tokens or outdated UI bundles", "Stale cookies/assets can break stateful portal workflows."],
+            ["Ch 7 • Email & e-Governance", "Which practice best limits metadata leakage when sharing a photo on social media?", ["Strip EXIF GPS/device tags before uploading", "Rename .jpg to .png", "Increase contrast to 100%", "Use public Wi-Fi"], "Strip EXIF GPS/device tags before uploading", "EXIF headers can contain coordinates and camera identifiers."],
+
+            // Ch 8: Digital Financial Tools (10)
+            ["Ch 8 • Digital Finance", "Which organization operates UPI, RuPay, AePS, and IMPS infrastructure in India?", ["NPCI", "SEBI", "TRAI", "IRDAI"], "NPCI", "National Payments Corporation of India operates retail payment rails."],
+            ["Ch 8 • Digital Finance", "What is the key settlement difference between RTGS and NEFT in India?", ["Real-time gross settlement vs. batched settlement", "Credit-only vs. debit-card-only", "International SWIFT vs. QR-only", "Requires OTP vs. no bank account"], "Real-time gross settlement vs. batched settlement", "RTGS settles individual high-value transfers in real time; NEFT uses batches."],
+            ["Ch 8 • Digital Finance", "Which code enables feature-phone USSD banking in India?", ["*99#", "*123#", "#00#", "*#06#"], "*99#", "*99# is the USSD-based mobile banking code."],
+            ["Ch 8 • Digital Finance", "In AePS (Aadhaar Enabled Payment System), which combination is used for micro-ATM authentication?", ["Bank/IIN, biometric/OTP verification, and bank account", "CVV, expiry date, and magnetic stripe", "IFSC, cheque leaf, and PAN", "SWIFT BIC and IBAN"], "Bank/IIN, biometric/OTP verification, and bank account", "AePS uses bank identifier, authentication factor, and linked account."],
+            ["Ch 8 • Digital Finance", "Why is a 'Collect Request' (Pull) in UPI a common scam vector?", ["Users mistakenly approve a payment request thinking they receive money", "It bypasses MPIN completely", "It charges 18% GST automatically", "It freezes the merchant's IFSC"], "Users mistakenly approve a payment request thinking they receive money", "Receiving money in UPI does not require entering your MPIN."],
+            ["Ch 8 • Digital Finance", "What does CVV2/CVC on a payment card primarily verify?", ["Physical card possession during card-not-present checks", "Account balance in real time", "ATM cash dispenser firmware", "UPI VPA handle ownership"], "Physical card possession during card-not-present checks", "Card security codes help confirm the cardholder has the physical card."],
+            ["Ch 8 • Digital Finance", "Which identifier uniquely routes a bank transfer to a specific Indian bank branch?", ["IFSC", "IMEI", "MAC", "SSID"], "IFSC", "Indian Financial System Code (11 chars) identifies bank and branch."],
+            ["Ch 8 • Digital Finance", "What is 'tokenization' in card payments?", ["Replacing PAN with a merchant/device-scoped surrogate token", "Converting INR to SDR automatically", "Printing QR codes on thermal paper", "Disabling chargebacks"], "Replacing PAN with a merchant/device-scoped surrogate token", "Tokenization reduces exposure of raw card numbers during transactions."],
+            ["Ch 8 • Digital Finance", "Which statement about IMPS is accurate?", ["Instant 24x7 interbank electronic fund transfer", "Available only on weekdays 9 AM–4 PM", "Limited strictly to government treasuries", "Requires physical passbook scan"], "Instant 24x7 interbank electronic fund transfer", "IMPS provides real-time interbank transfers round the clock."],
+            ["Ch 8 • Digital Finance", "If an unauthorized digital transaction occurs, what is the immediate priority?", ["Block card/account via bank helpline & report on cyber portal", "Wait 30 days for automatic reversal", "Share OTP with support chat to cancel", "Format the phone before noting reference ID"], "Block card/account via bank helpline & report on cyber portal", "Immediate freezing limits further loss and preserves transaction logs."],
+
+            // Ch 9: Cyber Security (10)
+            ["Ch 9 • Cyber Security", "Which malware category typically spreads across networks without requiring a host file attachment?", ["Worm", "Macro virus", "Browser bookmark", "Font cache"], "Worm", "Worms self-replicate across networked hosts."],
+            ["Ch 9 • Cyber Security", "Which attack tricks a user into clicking invisible UI elements overlaid on a legitimate page?", ["Clickjacking", "ARP spoofing", "SQL injection", "Buffer overflow"], "Clickjacking", "Clickjacking uses transparent/framed overlays to hijack clicks."],
+            ["Ch 9 • Cyber Security", "Why is TOTP (authenticator app) generally stronger than SMS OTP?", ["Resists SIM-swap interception", "Never requires a device", "Works without secret keys", "Eliminates phishing completely"], "Resists SIM-swap interception", "Authenticator apps generate codes locally rather than over cellular SMS."],
+            ["Ch 9 • Cyber Security", "What is the primary defense principle behind 'least privilege'?", ["Grant only minimum permissions needed for the task", "Disable all firewalls on internal VLANs", "Reuse admin passwords across servers", "Run browsers as root"], "Grant only minimum permissions needed for the task", "Least privilege limits blast radius if an account is compromised."],
+            ["Ch 9 • Cyber Security", "Which ransomware resilience rule adds an immutable/offline copy to the classic backup strategy?", ["3-2-1-1-0 (immutable/offline + air-gapped)", "1-1-1-0", "RAID-0 striping only", "Browser sync only"], "3-2-1-1-0 (immutable/offline + air-gapped)", "Immutable/offline backups prevent attackers from encrypting recovery points."],
+            ["Ch 9 • Cyber Security", "What does a stateful firewall inspect that a basic packet filter misses?", ["Connection state and session context", "Optical fiber attenuation", "Monitor refresh rate", "PDF font kerning"], "Connection state and session context", "Stateful inspection tracks TCP/UDP session tables and expected replies."],
+            ["Ch 9 • Cyber Security", "In credential security, what is the role of 'salting' a password hash?", ["Prevents precomputed rainbow-table lookups", "Makes hashing reversible with a public key", "Shortens passwords to 4 characters", "Stores plaintext in RAM"], "Prevents precomputed rainbow-table lookups", "Unique per-user salts ensure identical passwords produce different hashes."],
+            ["Ch 9 • Cyber Security", "Which behavior characterizes 'spear phishing' vs. mass spam?", ["Targeted lure tailored to a specific person/org", "Unencrypted HTTP 80 traffic only", "Hardware keystroke injection", "Firmware BIOS flashing"], "Targeted lure tailored to a specific person/org", "Spear phishing uses researched context to raise credibility."],
+            ["Ch 9 • Cyber Security", "What does a 'zero-day' vulnerability mean?", ["Flaw unknown to vendor/ defenders with no patch yet", "Bug fixed 30 days before release", "Expired TLS certificate", "Weak Wi-Fi SSID name"], "Flaw unknown to vendor/ defenders with no patch yet", "Zero-day refers to vulnerabilities exploited before remediation exists."],
+            ["Ch 9 • Cyber Security", "In India, which portal is designated for reporting cybercrime incidents online?", ["cybercrime.gov.in", "digilocker.gov.in", "epfindia.gov.in", "parivahan.gov.in"], "cybercrime.gov.in", "National Cyber Crime Reporting Portal handles online complaints."],
+
+            // Ch 10: Future Skills & AI (10)
+            ["Ch 10 • Future Skills & AI", "In cloud computing, which model gives you OS/runtime control without managing physical servers/hypervisors?", ["IaaS", "SaaS", "DaaS", "RSS"], "IaaS", "Infrastructure as a Service provides virtualized compute, storage, and networking."],
+            ["Ch 10 • Future Skills & AI", "Which property makes public blockchains tamper-evident?", ["Cryptographic hash chaining & consensus", "Centralized SQLite rollback logs", "Unencrypted FTP mirrors", "Single-admin override keys"], "Cryptographic hash chaining & consensus", "Blocks link via cryptographic hashes and distributed consensus."],
+            ["Ch 10 • Future Skills & AI", "In Machine Learning, what is 'overfitting'?", ["Memorizing training noise and failing on unseen data", "Under-training with zero epochs", "Removing all feature columns", "Using SSD instead of HDD"], "Memorizing training noise and failing on unseen data", "Overfitted models lose generalization on test/real-world inputs."],
+            ["Ch 10 • Future Skills & AI", "What does RPA (Robotic Process Automation) primarily automate?", ["Rule-based repetitive software workflows across UIs/APIs", "Physical warehouse AGV welding", "Quantum error correction", "Silicon wafer lithography"], "Rule-based repetitive software workflows across UIs/APIs", "RPA automates structured digital tasks using software bots."],
+            ["Ch 10 • Future Skills & AI", "Which IoT protocol is lightweight and designed for constrained networks/telemetry?", ["MQTT", "SMB3", "RDP", "NNTP"], "MQTT", "MQTT uses a lightweight publish/subscribe model suited for IoT."],
+            ["Ch 10 • Future Skills & AI", "Which concept describes the '3Vs' (or 5Vs) framing of Big Data Analytics?", ["Volume, Velocity, Variety", "Voltage, Vector, Voxel", "VLAN, VPN, VoIP", "View, Vault, Vector"], "Volume, Velocity, Variety", "Big Data is classically characterized by volume, velocity, and variety."],
+            ["Ch 10 • Future Skills & AI", "What is the key experiential difference between Augmented Reality (AR) and Virtual Reality (VR)?", ["Overlaying digital info on real world vs. immersive synthetic world", "Monochrome text vs. 4K HDR", "Offline storage vs. cloud compute", "2D CAD vs. thermal imaging"], "Overlaying digital info on real world vs. immersive synthetic world", "AR augments physical surroundings; VR replaces them."],
+            ["Ch 10 • Future Skills & AI", "In additive manufacturing (3D printing), what does slicing software generate?", ["Toolpaths (e.g., G-code) layer by layer", "Relational database schemas", "DNS zone records", "JPEG Huffman tables"], "Toolpaths (e.g., G-code) layer by layer", "Slicers convert 3D meshes into layer-wise printer instructions."],
+            ["Ch 10 • Future Skills & AI", "What is 'data poisoning' in AI security?", ["Injecting corrupted samples into training data to bias behavior", "Overclocking GPU VRAM fans", "Encrypting output JSON files", "Caching embeddings in Redis"], "Injecting corrupted samples into training data to bias behavior", "Data poisoning degrades model accuracy or plants backdoors."],
+            ["Ch 10 • Future Skills & AI", "Which phrase best describes 'hallucination' in Large Language Models?", ["Generating fluent but factually unsupported claims", "Running out of L1 cache lines", "Packet loss during UDP streaming", "Syntax error in CSS media queries"], "Generating fluent but factually unsupported claims", "LLMs predict plausible tokens and can fabricate facts without grounding."]
+        ];
+
+        let deck = [];
+        let current = 0;
+        let answers = {};
+        let visited = new Set();
+        let remaining = 90 * 60;
+        let timerId = null;
+        let submitted = false;
+        let reviewFilter = "all";
+
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById("user").value.trim().toLowerCase();
+            const p = document.getElementById("pass").value;
+            if (USERS[u] && USERS[u] === p) {
+                document.getElementById("login-error").style.display = "none";
+                document.getElementById("candidate-name").textContent = u.toUpperCase();
+                deck = shuffle(QUESTIONS).map(([unit, q, opts, ans, exp]) => ({
+                    unit, q, opts: shuffle(opts), ans, exp
+                }));
+                buildPalette();
+                renderQuestion(0);
+                document.getElementById("login-view").style.display = "none";
+                document.getElementById("exam-view").style.display = "flex";
+                startTimer();
+            } else {
+                document.getElementById("login-error").style.display = "block";
+            }
+        }
+
+        function buildPalette() {
+            const grid = document.getElementById("grid");
+            grid.innerHTML = "";
+            deck.forEach((_, i) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "p-btn";
+                btn.id = "p-" + i;
+                btn.textContent = i + 1;
+                btn.onclick = () => { renderQuestion(i); togglePalette(false); };
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderQuestion(idx) {
+            current = idx;
+            visited.add(idx);
+            const item = deck[idx];
+
+            document.getElementById("q-num").textContent = `Question ${idx + 1} of ${deck.length}`;
+            document.getElementById("q-unit").textContent = item.unit;
+            document.getElementById("q-text").textContent = item.q;
+            document.getElementById("progress").style.width = `${((idx + 1) / deck.length) * 100}%`;
+
+            const box = document.getElementById("options");
+            box.innerHTML = "";
+
+            item.opts.forEach(opt => {
+                const label = document.createElement("label");
+                const isSel = answers[idx] === opt;
+                label.className = "option" + (isSel ? " selected" : "");
+
+                const input = document.createElement("input");
+                input.type = "radio";
+                input.name = "opt";
+                input.checked = isSel;
+                input.addEventListener("change", () => {
+                    answers[idx] = opt;
+                    renderQuestion(idx);
+                });
+
+                const span = document.createElement("span");
+                span.textContent = opt;
+
+                label.append(input, span);
+                box.appendChild(label);
+            });
+
+            updatePalette();
+        }
+
+        function updatePalette() {
+            const att = Object.keys(answers).length;
+            const rem = deck.length - att;
+            document.getElementById("s-att").textContent = att;
+            document.getElementById("s-rem").textContent = rem;
+            document.getElementById("s-vis").textContent = visited.size;
+            document.getElementById("mobile-q-btn").textContent = `Qs (${att}/${deck.length})`;
+
+            deck.forEach((_, i) => {
+                const btn = document.getElementById("p-" + i);
+                btn.className = "p-btn";
+                if (i === current) btn.classList.add("current");
+                if (answers[i] !== undefined) btn.classList.add("attempted");
+                else if (visited.has(i)) btn.classList.add("visited");
+            });
+        }
+
+        function prevQ() { if (current > 0) renderQuestion(current - 1); }
+        function nextQ() { if (current < deck.length - 1) renderQuestion(current + 1); }
+        function saveAndNext() { current < deck.length - 1 ? renderQuestion(current + 1) : openSubmitModal(); }
+        function clearAns() { delete answers[current]; renderQuestion(current); }
+
+        function togglePalette(force) {
+            const pal = document.getElementById("palette");
+            const back = document.getElementById("backdrop");
+            const open = typeof force === "boolean" ? force : !pal.classList.contains("open");
+            pal.classList.toggle("open", open);
+            back.classList.toggle("open", open);
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+            else document.exitFullscreen().catch(() => {});
+        }
+
+        function startTimer() {
+            timerId = setInterval(() => {
+                if (remaining <= 0) { clearInterval(timerId); submitExam(); return; }
+                remaining--;
+                const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+                const s = String(remaining % 60).padStart(2, "0");
+                document.getElementById("timer").textContent = `${m}:${s}`;
+            }, 1000);
+        }
+
+        function openSubmitModal() {
+            const att = Object.keys(answers).length;
+            document.getElementById("modal-msg").textContent =
+                `You have attempted ${att} of ${deck.length} questions (no negative marking). Submit now?`;
+            document.getElementById("modal").style.display = "flex";
+        }
+
+        function closeSubmitModal() { document.getElementById("modal").style.display = "none"; }
+
+        function filterReview(type, btn) {
+            reviewFilter = type;
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            document.querySelectorAll(".review-item").forEach(el => {
+                const status = el.dataset.status;
+                el.style.display = (type === "all" || type === status) ? "block" : "none";
+            });
+        }
+
+        function submitExam() {
+            if (submitted) return;
+            submitted = true;
+            clearInterval(timerId);
+            closeSubmitModal();
+            togglePalette(false);
+
+            let correct = 0, wrong = 0;
+            const att = Object.keys(answers).length;
+            const list = document.getElementById("review-list");
+            list.innerHTML = "";
+
+            deck.forEach((item, i) => {
+                const picked = answers[i];
+                const isSkip = picked === undefined;
+                const isOk = !isSkip && picked === item.ans;
+                if (!isSkip) (isOk ? correct++ : wrong++);
+
+                const status = isSkip ? "skip" : isOk ? "ok" : "bad";
+                const row = document.createElement("div");
+                row.className = "review-item " + status;
+                row.dataset.status = status;
+
+                const qDiv = document.createElement("div");
+                qDiv.className = "review-q";
+                qDiv.textContent = `Q${i + 1} [${item.unit}]: ${item.q}`;
+
+                const aDiv = document.createElement("div");
+                aDiv.className = "review-ans";
+                aDiv.textContent = `Your Answer: ${picked ?? "Not Attempted"}  |  Correct: ${item.ans}`;
+
+                const eDiv = document.createElement("div");
+                eDiv.className = "review-exp";
+                eDiv.textContent = `Note: ${item.exp}`;
+
+                row.append(qDiv, aDiv, eDiv);
+                list.appendChild(row);
+            });
+
+            const pct = ((correct / deck.length) * 100).toFixed(2);
+            document.getElementById("r-att").textContent = att;
+            document.getElementById("r-cor").textContent = correct;
+            document.getElementById("r-wrn").textContent = wrong;
+            document.getElementById("r-scr").textContent = `${correct}/${deck.length}`;
+            document.getElementById("r-pct").textContent = `${pct}%`;
+
+            const p = parseFloat(pct);
+            const tag = document.getElementById("grade-tag");
+            tag.textContent = p >= 85 ? "Grade S (85%+)" : p >= 75 ? "Grade A (75–84%)" :
+                p >= 65 ? "Grade B (65–74%)" : p >= 55 ? "Grade C (55–64%)" :
+                p >= 50 ? "Grade D — Pass (50–54%)" : "Grade F — Below 50% Cutoff";
+
+            document.getElementById("exam-view").style.display = "none";
+            document.getElementById("result-view").style.display = "flex";
+        }
+    </script>
+</body>
+</html>
